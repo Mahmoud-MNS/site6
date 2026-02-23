@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سورة الكهف</title>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap');
+
+    :root{
+      --bg1:#0b1220;
+      --bg2:#0f1a2b;
+
+      --card: rgba(255,255,255,0.08);
+      --card2: rgba(255,255,255,0.11);
+
+      --text: rgba(255,255,255,0.92);
+      --muted: rgba(255,255,255,0.72);
+
+      --shadow: 0 18px 45px rgba(0,0,0,0.38);
+      --shadowSoft: 0 12px 26px rgba(0,0,0,0.25);
+
+      --radius: 18px;
+      --radiusSm: 14px;
+    }
+
+    *{ box-sizing: border-box; }
+    html{ scroll-behavior: smooth; }
+    body{
+      margin:0;
+      min-height:100vh;
+      font-family:"Tajawal", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(1200px 520px at 18% 0%, rgba(97,214,255,0.18), transparent 60%),
+        radial-gradient(1000px 600px at 92% 10%, rgba(135,247,192,0.14), transparent 60%),
+        linear-gradient(180deg, var(--bg1), var(--bg2));
+    }
+
+    /* Top Nav (نفس تصميمك) */
+    .topbar{
+      position: sticky;
+      top:0;
+      z-index: 999;
+      display:flex;
+      justify-content:center;
+      gap:10px;
+      padding:12px 10px;
+      background: rgba(10,16,28,0.75);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255,255,255,0.10);
+    }
+    .navbtn{
+      text-decoration:none;
+      color:var(--text);
+      font-weight:800;
+      font-size: 15px;
+      padding: 12px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: linear-gradient(135deg, rgba(97,214,255,0.22), rgba(135,247,192,0.16));
+      box-shadow: 0 10px 22px rgba(0,0,0,0.22);
+      transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+      display:flex;
+      align-items:center;
+      gap:8px;
+      user-select:none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .navbtn:hover{
+      transform: translateY(-1px);
+      border-color: rgba(97,214,255,0.35);
+      box-shadow: 0 14px 30px rgba(0,0,0,0.32);
+    }
+    .navbtn:active{ transform: translateY(0) scale(0.99); }
+
+    @media (max-width: 600px){
+      .topbar{ justify-content: stretch; gap: 8px; padding: 10px; }
+      .navbtn{ flex: 1; justify-content:center; padding: 12px 10px; font-size: 14px; }
+    }
+
+    .container{
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 18px 14px 34px;
+    }
+
+    .hero{
+      max-width: 860px;
+      margin: 18px auto 14px;
+      padding: 16px 16px 12px;
+      text-align:center;
+      border-radius: var(--radius);
+      border: 1px solid rgba(255,255,255,0.12);
+      background: linear-gradient(135deg, rgba(97,214,255,0.14), rgba(135,247,192,0.10));
+      box-shadow: var(--shadowSoft);
+    }
+    .hero h1{
+      margin: 2px 0 6px;
+      font-size: clamp(26px, 5vw, 44px);
+      font-weight: 900;
+      letter-spacing: .2px;
+    }
+    .hero p{
+      margin: 0;
+      color: var(--muted);
+      font-size: clamp(14px, 3.5vw, 18px);
+      line-height: 1.8;
+    }
+
+    .card{
+      max-width: 860px;
+      margin: 14px auto 0;
+      border-radius: var(--radius);
+      border: 1px solid rgba(255,255,255,0.14);
+      background: linear-gradient(180deg, var(--card2), var(--card));
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      position: relative;
+    }
+    .card::before{
+      content:"";
+      position:absolute;
+      inset:-60px -50px auto auto;
+      width: 220px;
+      height: 220px;
+      background: radial-gradient(circle at 30% 30%, rgba(97,214,255,0.22), transparent 62%);
+      transform: rotate(12deg);
+      pointer-events:none;
+    }
+
+    .cardHeader{
+      padding: 14px 14px 10px;
+      border-bottom: 1px solid rgba(255,255,255,0.10);
+      display:flex;
+      align-items:center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .label{
+      font-weight: 900;
+      letter-spacing: .2px;
+      font-size: 16px;
+      color: rgba(255,255,255,0.90);
+      display:flex;
+      align-items:center;
+      gap: 10px;
+    }
+    .chip{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.06);
+      color: rgba(255,255,255,0.85);
+      font-weight: 800;
+      font-size: 13px;
+      user-select:none;
+    }
+
+    .content{
+      padding: 14px;
+    }
+
+    .loader{
+      text-align:center;
+      padding: 16px 10px 6px;
+      color: rgba(255,255,255,0.82);
+      font-weight: 800;
+    }
+    .note{
+      text-align:center;
+      margin: 0 0 12px;
+      color: rgba(255,255,255,0.70);
+      font-weight: 700;
+      font-size: 13px;
+      line-height: 1.9;
+    }
+
+    .ayahList{
+      display: grid;
+      gap: 10px;
+      padding: 10px 0 2px;
+    }
+
+    .ayah{
+      border-radius: var(--radiusSm);
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.06);
+      box-shadow: 0 10px 22px rgba(0,0,0,0.18);
+      padding: 12px 12px;
+
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    /* رقم الآية بأسلوب ذهبي إسلامي هادي */
+    .ayahNum{
+      flex: 0 0 auto;
+      min-width: 44px;
+      height: 44px;
+      border-radius: 999px;
+
+      display:flex;
+      align-items:center;
+      justify-content:center;
+
+      font-weight: 1000;
+      color: rgba(255, 244, 214, 0.92);
+      background: linear-gradient(135deg, rgba(185, 151, 91, 0.22), rgba(255, 244, 214, 0.08));
+      border: 1px solid rgba(255, 214, 160, 0.22);
+      box-shadow: 0 12px 26px rgba(0,0,0,0.20);
+      backdrop-filter: blur(6px);
+    }
+
+    .ayahText{
+      margin: 0;
+      font-size: clamp(16px, 3.9vw, 20px);
+      font-weight: 700;
+      line-height: 2.05;
+      color: rgba(255,255,255,0.95);
+      text-align: right;
+      word-break: break-word;
+    }
+
+    /* موبايل */
+    @media (max-width: 420px){
+      .ayahNum{ min-width: 40px; height: 40px; }
+      .ayah{ padding: 11px 10px; }
+      .ayahText{ line-height: 2.0; }
+    }
+
+    .footerNote{
+      max-width: 860px;
+      margin: 14px auto 0;
+      padding: 12px 14px;
+      border-radius: var(--radiusSm);
+      border: 1px solid rgba(255,255,255,0.10);
+      background: rgba(255,255,255,0.05);
+      color: rgba(255,255,255,0.75);
+      font-weight: 700;
+      font-size: 13px;
+      line-height: 1.9;
+      text-align:center;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- عدّل أسماء الملفات حسب موقعك -->
+  <nav class="topbar">
+    <a class="navbtn" href="index.html">☀️🌙 الأذكار</a>
+    <a class="navbtn" href="tasbeeh.html">📿 المسبحة</a>
+    <a class="navbtn" href="kahf.html">📖 سورة الكهف</a>
+  </nav>
+
+  <main class="container">
+    <header class="hero">
+      <h1>سورة الكهف</h1>
+      <p>نصّ السورة بالرسم العثماني بالتشكيل، مع ترقيم الآيات بشكل مريح للعين.</p>
+    </header>
+
+    <section class="card" aria-label="نص سورة الكهف">
+      <div class="cardHeader">
+        <div class="label">📖 نص السورة</div>
+        <div class="chip" id="statusChip">جارِ التحميل…</div>
+      </div>
+
+      <div class="content">
+        <div class="loader" id="loader">يتم جلب النص…</div>
+        <p class="note" id="note">إذا ما ظهر النص، تأكد إن الإنترنت شغّال (الصفحة تجلب السورة تلقائيًا).</p>
+
+        <div class="ayahList" id="ayahList" style="display:none;"></div>
+      </div>
+    </section>
+
+    <div class="footerNote">
+      تلميح: هذه الصفحة تعتمد على جلب النص من مصدر API خارجي موثوق لضمان الدقة في التشكيل.
+    </div>
+  </main>
+
+  <script>
+    (function(){
+      const statusChip = document.getElementById("statusChip");
+      const loader = document.getElementById("loader");
+      const note = document.getElementById("note");
+      const ayahList = document.getElementById("ayahList");
+
+      function toArabicIndic(num){
+        const map = ["٠","١","٢","٣","٤","٥","٦","٧","٨","٩"];
+        return String(num).split("").map(ch => (ch >= "0" && ch <= "9") ? map[ch.charCodeAt(0) - 48] : ch).join("");
+      }
+
+      function makeAyahRow(ayahNumber, text){
+        const row = document.createElement("div");
+        row.className = "ayah";
+
+        const n = document.createElement("div");
+        n.className = "ayahNum";
+        n.textContent = toArabicIndic(ayahNumber);
+
+        const p = document.createElement("p");
+        p.className = "ayahText";
+        p.textContent = text;
+
+        row.appendChild(n);
+        row.appendChild(p);
+        return row;
+      }
+
+      async function loadKahf(){
+        try{
+          // نص عثماني بالتشكيل
+          const url = "https://api.alquran.cloud/v1/surah/18/quran-uthmani";
+          const res = await fetch(url, { cache: "force-cache" });
+
+          if(!res.ok) throw new Error("HTTP " + res.status);
+          const json = await res.json();
+
+          const ayahs = json?.data?.ayahs || [];
+          if(!Array.isArray(ayahs) || ayahs.length === 0) throw new Error("No ayahs");
+
+          // عرض
+          ayahList.innerHTML = "";
+          for(const a of ayahs){
+            const num = a.numberInSurah;
+            const text = a.text;
+            ayahList.appendChild(makeAyahRow(num, text));
+          }
+
+          loader.style.display = "none";
+          note.style.display = "none";
+          ayahList.style.display = "grid";
+          statusChip.textContent = "تم ✅";
+
+        }catch(err){
+          statusChip.textContent = "تعذر التحميل";
+          loader.textContent = "ما قدرت أجيب النص الآن.";
+          note.style.display = "block";
+          note.textContent = "جرّب تفتح الصفحة مع إنترنت، أو تأكد إن المتصفح ما بحظر الاتصالات الخارجية.";
+        }
+      }
+
+      loadKahf();
+    })();
+  </script>
+</body>
+</html>
